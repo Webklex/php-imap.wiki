@@ -13,7 +13,7 @@ The following encryption methods are supported:
 - `starttls` &mdash; Use STARTTLS (alias TLS) (legacy only)
 - `notls` &mdash; Use NoTLS (legacy only)
 
-Detailed [config/imap.php](src/config/imap.php) configuration:
+Detailed [config/imap.php](https://github.com/Webklex/php-imap/blob/master/src/config/imap.php) configuration:
  - `default` &mdash; used default account. It will be used as default for any missing account parameters. If however the default account is missing a parameter the package default will be used. Set to `false` to disable this functionality.
  - `accounts` &mdash; all available accounts
    - `default` &mdash; The account identifier (in this case `default` but could also be `fooBar` etc).
