@@ -8,7 +8,7 @@ You can enable the `php-imap` module in order to handle edge cases, improve mess
 you want to use old protocols such as pop3.
 
 [![Latest Version on Packagist][ico-version]][link-packagist]
-[![Software License][ico-license]](LICENSE.md)
+[![Software License][ico-license]](https://github.com/Webklex/php-imap/blob/master/LICENSE.md)
 [![Total Downloads][ico-downloads]][link-downloads]
 [![Hits][ico-hits]][link-hits]
 
