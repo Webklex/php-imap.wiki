@@ -10,13 +10,13 @@ use Webklex\PHPIMAP\Client;
 $cm = new ClientManager('path/to/config/imap.php');
 
 // or use an array of options instead
-$cm = new ClientManager(array $options = []);
+$cm = new ClientManager($options = []);
 
-/** @var \Webklex\PHPIMAP\Support\MessageCollection $aMessage */
-$oClient = $cm->account('account_identifier');
+/** @var \Webklex\PHPIMAP\Client $client */
+$client = $cm->account('account_identifier');
 
 // or create a new instance manually        
-$oClient = new Client([
+$client = $cm->make([
     'host'          => 'somehost.com',
     'port'          => 993,
     'encryption'    => 'ssl',
@@ -27,28 +27,28 @@ $oClient = new Client([
 ]);
 
 //Connect to the IMAP Server
-$oClient->connect();
+$client->connect();
 
 //Get all Mailboxes
-/** @var \Webklex\PHPIMAP\Support\FolderCollection $aFolder */
-$aFolder = $oClient->getFolders();
+/** @var \Webklex\PHPIMAP\Support\FolderCollection $folders */
+$folders = $client->getFolders();
 
 //Loop through every Mailbox
-/** @var \Webklex\PHPIMAP\Folder $oFolder */
-foreach($aFolder as $oFolder){
+/** @var \Webklex\PHPIMAP\Folder $folder */
+foreach($folders as $folder){
 
-    //Get all Messages of the current Mailbox $oFolder
-    /** @var \Webklex\PHPIMAP\Support\MessageCollection $aMessage */
-    $aMessage = $oFolder->messages()->all()->get();
+    //Get all Messages of the current Mailbox $folder
+    /** @var \Webklex\PHPIMAP\Support\MessageCollection $messages */
+    $messages = $folder->messages()->all()->get();
     
-    /** @var \Webklex\PHPIMAP\Message $oMessage */
-    foreach($aMessage as $oMessage){
-        echo $oMessage->getSubject().'<br />';
-        echo 'Attachments: '.$oMessage->getAttachments()->count().'<br />';
-        echo $oMessage->getHTMLBody(true);
+    /** @var \Webklex\PHPIMAP\Message $message */
+    foreach($messages as $message){
+        echo $message->getSubject().'<br />';
+        echo 'Attachments: '.$message->getAttachments()->count().'<br />';
+        echo $message->getHTMLBody();
         
         //Move the current Message to 'INBOX.read'
-        if($oMessage->moveToFolder('INBOX.read') == true){
+        if($message->moveToFolder('INBOX.read') == true){
             echo 'Message has ben moved';
         }else{
             echo 'Message could not be moved';
