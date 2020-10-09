@@ -1,8 +1,12 @@
 # oAuth
 If you are using google mail or something similar, you might want to use oauth instead:
 ``` php
-/** @var \Webklex\PHPIMAP\Client $oClient */
-$oClient = new Client([
+use Webklex\PHPIMAP\Clientmanager;
+
+$cm = new Clientmanager();
+
+/** @var \Webklex\PHPIMAP\Client $client */
+$client = $cm->make([
     'host' => 'imap.gmail.com',
     'port' => 993,
     'encryption' => 'ssl',
@@ -14,5 +18,5 @@ $oClient = new Client([
 ]);
 
 //Connect to the IMAP Server
-$oClient->connect();
+$client->connect();
 ```
